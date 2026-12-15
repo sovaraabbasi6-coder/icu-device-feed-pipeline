@@ -1,0 +1,14 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: icu
+      POSTGRES_HOST_AUTH_METHOD: trust
+    ports: ["5432:5432"]
+  api:
+    build: .
+    depends_on: [db]
+    environment:
+      ICU_DSN: postgresql://postgres@db:5432/icu
+      ICU_TOKEN_KEY: ${ICU_TOKEN_KEY:-change-me}
+    ports: ["8740:8740"]
