@@ -1,0 +1,42 @@
+# Signals accepted from bedside devices, keyed by IEEE 11073 MDC code.
+# Values are stored in the canonical unit. `units` maps every accepted unit
+# to [scale, offset] so that canonical = value * scale + offset.
+# `interval_s` is how often the signal is charted; `plausible` values outside
+# the range are kept but flagged and left out of aggregates.
+signals:
+  "147842":
+    name: heart_rate
+    canonical: /min
+    units: {"/min": [1, 0], "{beats}/min": [1, 0], "bpm": [1, 0]}
+    interval_s: 60
+    plausible: [20, 250]
+  "150456":
+    name: spo2
+    canonical: "%"
+    units: {"%": [1, 0], "1": [100, 0]}
+    interval_s: 60
+    plausible: [50, 100]
+  "151562":
+    name: resp_rate
+    canonical: /min
+    units: {"/min": [1, 0], "{breaths}/min": [1, 0]}
+    interval_s: 60
+    plausible: [4, 60]
+  "150021":
+    name: nibp_systolic
+    canonical: mm[Hg]
+    units: {"mm[Hg]": [1, 0], "kPa": [7.50062, 0]}
+    interval_s: 900
+    plausible: [40, 260]
+  "150022":
+    name: nibp_diastolic
+    canonical: mm[Hg]
+    units: {"mm[Hg]": [1, 0], "kPa": [7.50062, 0]}
+    interval_s: 900
+    plausible: [20, 180]
+  "150344":
+    name: temperature
+    canonical: Cel
+    units: {"Cel": [1, 0], "[degF]": [0.5555555556, -17.7777777778]}
+    interval_s: 3600
+    plausible: [30, 43]

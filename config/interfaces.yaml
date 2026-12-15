@@ -1,0 +1,23 @@
+# Device gateways. A gateway's own clock (MSH-7) is NTP-synced and always
+# carries a UTC offset; device clocks are not trusted. `device_tz` is used
+# when a device sends local time without an offset.
+interfaces:
+  GW-ICU-A:
+    device_tz: America/New_York
+    expected_every_s: 3600
+    stale_after_s: 7200
+    signals: [heart_rate, spo2, resp_rate, nibp_systolic, nibp_diastolic, temperature]
+  GW-ICU-B:
+    device_tz: UTC
+    expected_every_s: 3600
+    stale_after_s: 7200
+    signals: [heart_rate, spo2, resp_rate, nibp_systolic, nibp_diastolic, temperature]
+  GW-STEPDOWN:
+    device_tz: America/New_York
+    expected_every_s: 3600
+    stale_after_s: 7200
+    signals: [heart_rate, spo2, nibp_systolic, nibp_diastolic, temperature]
+quality:
+  drift_threshold_s: 120
+  gap_tolerance: 2.5          # a gap is a delta longer than this many expected intervals
+  replay_count_tolerance: 0.2  # a correction may change an encounter's count by at most 20%
