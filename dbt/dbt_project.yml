@@ -1,0 +1,16 @@
+name: icu_feed
+version: "1.0.0"
+config-version: 2
+profile: icu_feed
+
+model-paths: ["models"]
+test-paths: ["tests"]
+
+models:
+  icu_feed:
+    staging:
+      +materialized: view
+      +schema: staging
+    marts:
+      +materialized: table
+      +schema: marts

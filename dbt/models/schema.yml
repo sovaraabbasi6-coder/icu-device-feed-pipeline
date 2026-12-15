@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: stg_observation
+    columns:
+      - name: quality
+        tests:
+          - accepted_values:
+              values: [ok, implausible]
+      - name: signal
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_signal_catalog')
+              field: signal
+  - name: stg_source_file
+    columns:
+      - name: file_id
+        tests: [unique, not_null]
+      - name: status
+        tests:
+          - accepted_values:
+              values: [active, superseded, held, rejected]
+  - name: fct_vitals_hourly
+    columns:
+      - name: readings
+        tests: [not_null]
+  - name: mart_signal_coverage
+    columns:
+      - name: coverage
+        tests: [not_null]
+  - name: fct_gaps
+    columns:
+      - name: missing_expected
+        tests: [not_null]

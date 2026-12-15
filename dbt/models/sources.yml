@@ -1,0 +1,10 @@
+version: 2
+sources:
+  - name: icu
+    schema: icu
+    tables:
+      - name: observation
+      - name: source_file
+      - name: quarantine
+      - name: gap
+      - name: encounter
